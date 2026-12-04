@@ -22,13 +22,9 @@ pip install odoo-linter
 
 ## Full plugin
 
-The full plugin adds an MCP server and a hook that lints every addon file
-after Claude edits it. Install it from the project's own marketplace:
-
-```text
-/plugin marketplace add GetFluvo/odoo-lint
-/plugin install odoo-lint@odoo-lint
-```
+The odoo-lint plugin in the project's own marketplace also has tools and a hook
+that lints every addon file after Claude edits it; see the
+[odoo-lint documentation](https://odoo-lint.readthedocs.io).
 
 ## Configuration
 

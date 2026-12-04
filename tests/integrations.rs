@@ -22,11 +22,29 @@ fn shared_files_are_identical() {
             "integrations/dsh/{file} differs from the Claude Code copy"
         );
     }
+}
+
+#[test]
+fn directory_edition_names_no_server() {
+    // The directory refuses plugin text that tells Claude or the user to add
+    // an MCP server the plugin does not declare, so its skill uses the CLI.
+    // The frontmatter (when the skill applies) stays the Claude Code one.
+    let frontmatter = |text: &str| text.split("\n---\n").next().unwrap().to_owned();
+    let skill = read("integrations/claude-directory/skills/odoo-lint/SKILL.md");
     assert_eq!(
-        read("integrations/claude-code/skills/odoo-lint/SKILL.md"),
-        read("integrations/claude-directory/skills/odoo-lint/SKILL.md"),
-        "integrations/claude-directory/skills/odoo-lint/SKILL.md differs from the Claude Code copy"
+        frontmatter(&skill),
+        frontmatter(&read("integrations/claude-code/skills/odoo-lint/SKILL.md")),
+        "the directory skill's frontmatter differs from the Claude Code copy"
     );
+    for path in [
+        "integrations/claude-directory/README.md",
+        "integrations/claude-directory/skills/odoo-lint/SKILL.md",
+    ] {
+        let text = read(path).to_lowercase();
+        for word in ["mcp", "/plugin ", "marketplace add"] {
+            assert!(!text.contains(word), "{path} mentions {word:?}");
+        }
+    }
 }
 
 #[test]

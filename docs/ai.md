@@ -44,8 +44,8 @@ Or from a shell: `claude plugin marketplace add GetFluvo/odoo-lint` and
 Anthropic's plugin directory lists only the skill, from
 [`integrations/claude-directory`](https://github.com/GetFluvo/odoo-lint/tree/main/integrations/claude-directory):
 the directory accepts hooks and local MCP servers only from organizations it
-has verified. That edition runs nothing itself; Claude runs an installed
-`odl`.
+has verified. That edition runs nothing itself and names no MCP server: its
+skill has Claude run an installed `odl`.
 
 ## DeepSeek Harness (dsh)
 
