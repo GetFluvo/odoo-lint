@@ -1,8 +1,8 @@
 {
   "name": "odoo-lint",
-  "displayName": "odoo-lint",
+  "displayName": "odoo-lint by Fluvo",
   "version": "0.1.0-alpha.21",
-  "description": "Teaches Claude to lint and fix Odoo addons with odoo-lint (odl): pylint-odoo and OCA checks, translation loading problems, automatic fixes and upgrade checks.",
+  "description": "Unofficial, not affiliated with Odoo S.A. Teaches Claude to lint and fix Odoo addons with odoo-lint (odl): pylint-odoo and OCA checks, translation loading problems, automatic fixes and upgrade checks.",
   "author": {
     "name": "Fluvo"
   },
