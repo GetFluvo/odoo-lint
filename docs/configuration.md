@@ -127,8 +127,9 @@ for models, [ODOO007](rules/ODOO007.md) for fields named in Python and
 [ODOO008](rules/ODOO008.md) for inheritance specs against the views they
 extend, [ODOO009](rules/ODOO009.md) for the fields of data records, and
 [ODOO010](rules/ODOO010.md) and [ODOO011](rules/ODOO011.md) for the
-methods that fields and buttons name, and [ODOO013](rules/ODOO013.md) for
-fields whose comodel only administrators may read. The modules next to the checked module are found without it. A module whose dependencies cannot
+methods that fields and buttons name, [ODOO013](rules/ODOO013.md) for
+fields whose comodel only administrators may read, and
+[ODOO018](rules/ODOO018.md) for `tracking` on models without `mail.thread`. The modules next to the checked module are found without it. A module whose dependencies cannot
 all be found is not checked by these rules, so without `addons-path` they
 stay silent rather than guess.
 
