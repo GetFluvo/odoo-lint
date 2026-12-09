@@ -75,6 +75,7 @@ Run `odl rule <CODE>` to show the same documentation in the terminal.
 | [ODOO015](ODOO015.md) | `view-widget-not-found` | A view uses a `widget` that no JavaScript of the module or its dependencies registers. |
 | [ODOO016](ODOO016.md) | `owl-template-not-found` | A component's `static template` names an OWL template no module it can see defines. |
 | [ODOO017](ODOO017.md) | `owl-template-reference-not-found` | An OWL template inherits from or calls a template no module it can see defines. |
+| [ODOO018](ODOO018.md) | `tracking-without-mail-thread` | A field sets `tracking` on a model that does not inherit `mail.thread`. |
 | [OWL001](OWL001.md) | `owl-foreach-without-key` | A `t-foreach` in an OWL template has no `t-key`. |
 | [OWL002](OWL002.md) | `owl-t-raw` | An OWL template uses `t-raw`, deprecated in OWL 2 for `t-out`. |
 | [OWL003](OWL003.md) | `owl-handler-not-a-function` | A `t-on-*` handler in an OWL template is a statement, not a function. |
@@ -338,6 +339,7 @@ ODOO014
 ODOO015
 ODOO016
 ODOO017
+ODOO018
 OWL001
 OWL002
 OWL003

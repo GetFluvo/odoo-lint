@@ -30,6 +30,7 @@ pub mod python;
 pub mod python_fields;
 pub mod records;
 pub mod references;
+pub mod tracking;
 pub mod upgrade;
 pub mod views;
 pub mod web_assets;
@@ -179,6 +180,7 @@ pub const ALL: &[Rule] = &[
     web_assets::WIDGET_NOT_FOUND,
     web_assets::TEMPLATE_NOT_FOUND,
     web_assets::TEMPLATE_REFERENCE_NOT_FOUND,
+    tracking::TRACKING_WITHOUT_MAIL_THREAD,
     owl::FOREACH_WITHOUT_KEY,
     owl::T_RAW,
     owl::HANDLER_NOT_A_FUNCTION,
@@ -383,7 +385,7 @@ const OPT_IN: &[&str] = &[
 /// The checks across modules, which need the other modules of the addons
 /// path.
 const ACROSS_MODULES: &[&str] = &[
-    "ODOO004", "ODOO005", "ODOO006", "ODOO007", "ODOO008", "ODOO009", "ODOO010", "ODOO011", "ODOO013",
+    "ODOO004", "ODOO005", "ODOO006", "ODOO007", "ODOO008", "ODOO009", "ODOO010", "ODOO011", "ODOO013", "ODOO018",
 ];
 
 /// The rules by lowercase code and name.
