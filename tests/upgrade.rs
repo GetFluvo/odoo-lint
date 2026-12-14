@@ -1452,3 +1452,78 @@ fn list_columns_added_through_an_xpath_keep_their_attrs() {
         "{xml}"
     );
 }
+
+const V13: OdooVersion = OdooVersion::new(13, 0);
+
+const PYTHON_12: &str = r#"from odoo import models
+
+
+class Line(models.Model):
+    _inherit = "account.analytic.line"
+
+    def button_start_work(self):
+        return {
+            "name": "Start work",
+            "type": "ir.actions.act_window",
+            "res_model": "hr.timesheet.switch",
+            "view_mode": "form",
+            "view_type": "form",
+            "target": "new",
+        }
+
+    def action_switch(self):
+        action = self.env["ir.actions.act_window"]._for_xml_id("acme.action")
+        action.update({"res_id": self.id, "view_type": "form"})
+        return dict(
+            res_model="acme.wizard",
+            view_type="form",
+            view_mode="form",
+        )
+
+    def views(self):
+        arch = self.get_view(view_type="form")
+        context = {"view_type": "form", "lang": "nl_NL"}
+        return arch, context
+"#;
+
+const VIEWS_12: &str = r#"<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_partner" model="ir.actions.act_window">
+        <field name="name">Partners</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>
+"#;
+
+#[test]
+fn findings_for_odoo_13() {
+    let dir = tempfile::tempdir().unwrap();
+    module(dir.path(), "13.0.1.0.0", &[("views/partner.xml", VIEWS_12)], PYTHON_12);
+    let mut found = codes(dir.path(), "U13", V13);
+    found.sort();
+    let expected: Vec<(String, usize)> = [("U1301", 13), ("U1301", 19), ("U1301", 22), ("U1302", 6)]
+        .into_iter()
+        .map(|(c, l)| (c.to_string(), l))
+        .collect();
+    assert_eq!(found, expected);
+}
+
+#[test]
+fn fixes_for_odoo_13() {
+    let dir = tempfile::tempdir().unwrap();
+    let module = module(dir.path(), "13.0.1.0.0", &[("views/partner.xml", VIEWS_12)], PYTHON_12);
+    let python = fixed(dir.path(), "U13", V13, &module.join("models/partner.py"), FixMode::Safe);
+    // The inline dict keeps its key: it does not have its line to itself.
+    let expected = PYTHON_12
+        .replace("            \"view_type\": \"form\",\n", "")
+        .replace("            view_type=\"form\",\n", "");
+    assert_eq!(python, expected);
+    let xml = fixed(dir.path(), "U13", V13, &module.join("views/partner.xml"), FixMode::Safe);
+    assert_eq!(
+        xml,
+        VIEWS_12.replace("        <field name=\"view_type\">form</field>\n", "")
+    );
+}

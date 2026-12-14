@@ -200,6 +200,8 @@ pub const ALL: &[Rule] = &[
     imports::ODOO_EXCEPTION_WARNING,
     inherit::CONSIDER_MERGING_CLASSES_INHERITED,
     values::INVALID_EMAIL,
+    upgrade::v13::PYTHON_ACTION_VIEW_TYPE,
+    upgrade::v13::XML_ACTION_VIEW_TYPE,
     upgrade::renames::RENAMED_15,
     upgrade::renames::REMOVED_15,
     upgrade::v16::XML_EXTENSION_GROUPS,
