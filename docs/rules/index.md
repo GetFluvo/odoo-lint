@@ -95,6 +95,8 @@ Run `odl rule <CODE>` to show the same documentation in the terminal.
 | [R8101](R8101.md) | `odoo-exception-warning` | `odoo.exceptions.Warning` is imported. |
 | [R8180](R8180.md) | `consider-merging-classes-inherited` | Several classes in one module extend the same model. |
 | [R8181](R8181.md) | `invalid-email` | The manifest `support` is not a valid email address. |
+| [U1301](U1301.md) | `upgrade-action-view-type` | An action dict sets `view_type`, which actions lost in Odoo 13.0. |
+| [U1302](U1302.md) | `upgrade-xml-action-view-type` | A window action record sets `view_type`, a field Odoo 13.0 removed. |
 | [U1590](U1590.md) | `upgrade-renamed-15` | A model or field that Odoo 15.0 renamed, or a model it merged into another. |
 | [U1591](U1591.md) | `upgrade-removed-15` | A model or field that Odoo 15.0 removed. |
 | [U1601](U1601.md) | `upgrade-extension-view-groups` | An extension view sets `groups_id`, rejected since Odoo 16.0. |
@@ -359,6 +361,8 @@ PO106
 R8101
 R8180
 R8181
+U1301
+U1302
 U1590
 U1591
 U1601

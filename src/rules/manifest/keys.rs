@@ -224,22 +224,22 @@ fn check_superfluous_keys(ctx: &ManifestContext, reporter: &mut Reporter) {
             );
             let unique = ctx.manifest.entries().filter(|(k, _, _)| *k == key).count() == 1;
             if unique {
-                violation.fix = remove_entry(ctx.source, key_expr, value)
+                violation.fix = remove_entry(ctx.source, key_expr.start().to_usize(), value.end().to_usize())
                     .map(|edit| Fix::safe(format!("Remove `{key}`"), vec![edit]));
             }
         }
     }
 }
 
-/// Deletes a `key: value,` entry that has its lines to itself, with the
-/// line break after it.
-fn remove_entry(source: &str, key: &Expr, value: &Expr) -> Option<Edit> {
-    let start = key.start().to_usize();
+/// Deletes a `key: value,` entry (or a `key=value,` keyword) between
+/// `start` and `end` that has its lines to itself, with the line break
+/// after it.
+pub(crate) fn remove_entry(source: &str, start: usize, end: usize) -> Option<Edit> {
     let line_start = source[..start].rfind('\n').map_or(0, |i| i + 1);
     if !source[line_start..start].trim().is_empty() {
         return None;
     }
-    let after = &source[value.end().to_usize()..];
+    let after = &source[end..];
     let rest = after.trim_start_matches([' ', '\t']);
     let rest = rest.strip_prefix(',').unwrap_or(rest).trim_start_matches([' ', '\t']);
     let rest = rest.strip_prefix("\r\n").or_else(|| rest.strip_prefix('\n'))?;
