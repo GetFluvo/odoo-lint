@@ -14,7 +14,8 @@ such as Bootstrap 4 classes in Odoo 15.0 and later.
 
 ## Commands
 
-If `odl` is missing, install it with `uv tool install odoo-linter`.
+The skill needs `odl` on the PATH. If it is missing, tell the user that
+odoo-lint is not installed; do not install it yourself.
 
 | Task              | Command                                  |
 | ----------------- | ---------------------------------------- |

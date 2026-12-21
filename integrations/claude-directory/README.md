@@ -12,13 +12,9 @@ project when the skill applies.
 
 ## Requirements
 
-Install `odl` first:
-
-```sh
-uv tool install odoo-linter
-# or
-pip install odoo-linter
-```
+`odl` must be installed and on the PATH; the
+[odoo-lint documentation](https://odoo-lint.readthedocs.io) explains how. The
+skill does not install it.
 
 ## Full plugin
 
