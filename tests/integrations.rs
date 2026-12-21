@@ -27,7 +27,8 @@ fn shared_files_are_identical() {
 #[test]
 fn directory_edition_names_no_server() {
     // The directory refuses plugin text that tells Claude or the user to add
-    // an MCP server the plugin does not declare, so its skill uses the CLI.
+    // an MCP server the plugin does not declare, so its skill uses the CLI,
+    // and holds text that installs a package for a person's approval.
     // The frontmatter (when the skill applies) stays the Claude Code one.
     let frontmatter = |text: &str| text.split("\n---\n").next().unwrap().to_owned();
     let skill = read("integrations/claude-directory/skills/odoo-lint/SKILL.md");
@@ -41,7 +42,14 @@ fn directory_edition_names_no_server() {
         "integrations/claude-directory/skills/odoo-lint/SKILL.md",
     ] {
         let text = read(path).to_lowercase();
-        for word in ["mcp", "/plugin ", "marketplace add"] {
+        for word in [
+            "mcp",
+            "/plugin ",
+            "marketplace add",
+            "pip install",
+            "uv tool install",
+            "uvx ",
+        ] {
             assert!(!text.contains(word), "{path} mentions {word:?}");
         }
     }
